@@ -1,91 +1,84 @@
-<!DOCTYPE html>
-<html lang="ru">
+@extends('layouts.app')
 
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+@section('title', 'Главная страница')
 
-    <title>Notes</title>
+@section('content')
+    <div class="_container">
 
-    <link rel="stylesheet" href="{{ asset('css/style.css') }}">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
-        rel="stylesheet">
-</head>
-
-<body class="flex-col">
-    <header class="header">
-        <div class="_container">
-            <a href="{{ route('notes.index') }}" class="logo">Notes</a>
-        </div>
-
-    </header>
-
-
-    <main>
-        <div class="_container">
-
-            <h1>Добавить новую</h1>
-            <div class="app-wrap _flex">
-                <div class="notes _flex-col">
-                    @if (session('success'))
-                    <div class="alert alert-success">
-                        <h2>{{ session('success') }}</h2>
-                    </div>
-                    @endif
-
-
+        <h1>Добавить новую запись</h1>
+        <div class="app-wrap _flex-col">
+            @if (session('success'))
+                <div class="alert alert-success">
+                    <h4>{{ session('success') }}</h4>
                 </div>
-                <div class="workspace">
-                    <div class="single-note _flex-col">
-                        <form action="{{ route('notes.store') }}" method="POST">
-                            @csrf
-                            <div>
-                                <label>Содержание</label>
-                                <textarea name="content">{{ old('content') }}</textarea>
-                                @error('content')
-                                <div>{{ $message }}</div>
-                                @enderror
-                            </div>
-                            <div>
-                                <label>Источник</label>
-                                <input type="text" name="source" value="{{ old('source') }}">
-                                @error('source')
-                                <div>{{ $message }}</div>
-                                @enderror
-                            </div>
-                            <div>
-                                <label>Книга</label>
-                                <input type="text" name="book" value="{{ old('book') }}">
-                                @error('book')
-                                <div>{{ $message }}</div>
-                                @enderror
-                            </div>
-                            <div>
-                                <label>Глава</label>
-                                <input type="text" name="chapter" value="{{ old('chapter') }}">
-                                @error('chapter')
-                                <div>{{ $message }}</div>
-                                @enderror
-                            </div>
-                            <div>
-                                <label>Стих</label>
-                                <input type="text" name="verse" value="{{ old('verse') }}">
-                                @error('verse')
-                                <div>{{ $message }}</div>
-                                @enderror
-                            </div>
+            @endif
+            <div class="workspace">
 
-
-                            <button type="submit" class="watch">Создать</button>
-                        </form>
+                <form action="{{ route('notes.store') }}" method="POST" class="_flex-col form">
+                    @csrf
+                    <div>
+                        <label>Содержание</label>
+                        <textarea name="content">{{ old('content') }}</textarea>
+                        @error('content')
+                            <div>{{ $message }}</div>
+                        @enderror
                     </div>
-                </div>
+                    <div>
+                        <label>Теги</label>
+
+                        {{-- <select name="tags[]" multiple>
+                            @foreach ($tags as $tag)
+                                <option value="{{ $tag->id }}"
+                                    {{ in_array($tag->id, old('tags', [])) ? 'selected' : '' }}>
+                                    {{ $tag->tag_name }}
+                                </option>
+                            @endforeach
+                        </select> --}}
+                        @foreach ($tags as $tag)
+                            <label class="_flex-x">
+                                <input type="checkbox" name="tags[]" value="{{ $tag->id }}"  {{ in_array($tag->id, old('tags', [])) ? 'checked' : '' }}>
+                                {{ $tag->tag_name }}
+                            </label>
+                        @endforeach
+
+                        @error('tags')
+                            <div>{{ $message }}</div>
+                        @enderror
+                    </div>
+                    <div>
+                        <label>Источник</label>
+                        <input type="text" name="source" value="{{ old('source') }}">
+                        @error('source')
+                            <div>{{ $message }}</div>
+                        @enderror
+                    </div>
+                    <div>
+                        <label>Книга</label>
+                        <input type="text" name="book" value="{{ old('book') }}">
+                        @error('book')
+                            <div>{{ $message }}</div>
+                        @enderror
+                    </div>
+                    <div>
+                        <label>Глава</label>
+                        <input type="text" name="chapter" value="{{ old('chapter') }}">
+                        @error('chapter')
+                            <div>{{ $message }}</div>
+                        @enderror
+                    </div>
+                    <div>
+                        <label>Стих</label>
+                        <input type="text" name="verse" value="{{ old('verse') }}">
+                        @error('verse')
+                            <div>{{ $message }}</div>
+                        @enderror
+                    </div>
+
+
+                    <button type="submit" class="watch">Создать</button>
+                </form>
+
             </div>
         </div>
-    </main>
-</body>
-
-</html>
+    </div>
+@endsection

@@ -20,13 +20,25 @@ class NewNoteController extends Controller
     {
         $validated = $request->validate([
             'content' => 'required|string',
+            'tags' => 'nullable|array',
+            'tags.*' => 'exists:tags,id',
             'source' => 'nullable|string|max:255',
             'book' => 'nullable|string|max:255',
-        'chapter' => 'nullable|string|max:255',
-        'verse' => 'nullable|string|max:255'
+            'chapter' => 'nullable|string|max:255',
+            'verse' => 'nullable|string|max:255'
         ]);
+        // dump($validated);
+        // Забираем массив тегов отдельно
+        $tags = $validated['tags'] ?? [];
 
-        Note::create($validated);
+        // Убираем tags, так как в таблице notes нет такого столбца
+        unset($validated['tags']);
+
+        // Создаём запись
+        $note = Note::create($validated);
+
+        // Привязываем теги к записи
+        $note->tags()->sync($tags);
 
         return redirect()->route('notes.create')
             ->with('success', 'Запись успешно создана!');

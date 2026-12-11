@@ -13,4 +13,8 @@ class Note extends Model
         'chapter',
         'verse'
     ];
+    public function tags()
+    {
+        return $this->belongsToMany(Tag::class);
+    }
 }

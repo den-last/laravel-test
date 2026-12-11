@@ -1,59 +1,40 @@
-<!DOCTYPE html>
-<html lang="ru">
+@extends('layouts.app')
 
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+@section('title', 'Главная страница')
 
-    <title>Notes</title>
+@section('content')
+    <div class="_container">
 
-    <link rel="stylesheet" href="{{ asset('css/style.css') }}">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
-        rel="stylesheet">
-</head>
+        <h1>Запись #{{ $note->id }}</h1>
+        <div class="app-wrap _flex">
 
-<body class="flex-col">
-    <header class="header">
-        <div class="_container">
-            <a href="{{ route('notes.index') }}" class="logo" >Notes</a>
-        </div>
-    </header>
-
-    
-    <main>
-        <div class="_container">
-            
-            <h1>Заметка {{ $note->id }}</h1>
-            <div class="app-wrap _flex">
-                <div class="notes _flex-col">
-
-                    
-
-                </div>
-                <div class="workspace">
-                    <div class="single-note _flex-col">
-                        <p class="single-note--id">ID: {{ $note->id }}</p>
-                        <p class="single-note--txt">{{ $note->content }}</p>
-                        <p class="single-note--source">Источник: {{ $note->source }}</p>
-                        {{-- <p class="single-note--link">Ссылка: 4444</p> --}}
-                        <div class="single-note--tags _flex">
-                            <div class="tag">55</div>
-                            <div class="tag">66</div>
-                        </div>
-                        <div class="single-note--book">Книга: {{ $note->book }}</div>
-                        <div class="single-note--chapter">Глава: {{ $note->chapter }}</div>
-                        <div class="single-note--verses">Стихи:{{ $note->verse }}</div>
-                        <p class="single-note--created">Дата создания: {{ $note->created_at }}</p>
-                        <a href="#" class="change">Изменить</a>
-                        <a href="#" class="delete">Удалить</a>
+            <div class="workspace">
+                <div class="single-note _flex-col">
+                    <div class="single-note--txt">{{ $note->content }}</div>
+                    <p class="single-note--source"><span class="title">Источник: </span>{{ $note->source }}</p>
+                    {{-- <p class="single-note--link">Ссылка: 4444</p> --}}
+                    <div class="single-note--tags _flex">
+                        @foreach ($note->tags as $tag)
+                            <div class="tag">{{ $tag->tag_name }}</div>
+                        @endforeach
+                        
+                    </div>
+                    <div class="single-note--book"><span class="title">Книга: </span>{{ $note->book }}</div>
+                    <div class="single-note--chapter"><span class="title">Глава: </span>{{ $note->chapter }}</div>
+                    <div class="single-note--verses"><span class="title">Стихи: </span>{{ $note->verse }}</div>
+                    <p class="single-note--created"><span class="title">Дата создания: </span>{{ $note->created_at }}</p>
+                    <div class="button-wrap _flex">
+                        <a href="{{ route('note.edit', $note->id) }}" class="button change">Изменить</a>
+                        
+                        <form action="{{ route('note.destroy', $note->id) }}" method="POST" onsubmit="return confirm('Вы уверены, что хотите удалить эту заметку?');">
+                            @csrf
+                            @method('DELETE')
+                        
+                            <button type="submit" class="button delete">Удалить</button>
+                        </form>
                     </div>
                 </div>
             </div>
         </div>
-    </main>
-</body>
-
-</html>
+    </div>
+@endsection

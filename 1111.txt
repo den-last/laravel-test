@@ -1,0 +1,27 @@
+:root {
+    --link-color: #2078b2;
+    --acc-color: #a76223;
+    --text-color: #333;
+    --bg-color-1: #cfd8df;
+    --border-radius: 10px;
+    --container-width: 1200px;
+}
+
+            <div class="workspace">
+                <div class="single-note _flex-col">
+                    <p class="single-note--id">ID: 1111</p>
+                    <p class="single-note--txt">Первая заметка Lorem ipsum dolor sit amet consectetur adipisicing
+                        elit. Esse deleniti, magnam ea temporibus odio quasi atque eum. Illum vel, assumenda
+                        mollitia hic illo numquam incidunt quae placeat veniam, minus facere.</p>
+                    <p class="single-note--source">Источник: 3333</p>
+                    <p class="single-note--link">Ссылка: 4444</p>
+                    <div class="single-note--tags _flex">
+                        <div class="tag">55</div>
+                        <div class="tag">66</div>
+                    </div>
+                    <div class="single-note--book">Бытие</div>
+                    <div class="single-note--chapter">1</div>
+                    <div class="single-note--verses">1</div>
+                    <p class="single-note--created">Дата создания: 25.09.26</p>
+                </div>
+            </div>
