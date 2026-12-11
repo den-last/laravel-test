@@ -6,13 +6,21 @@
 
     <div class="_container">
         <h1>Тег: {{ $tag->tag_name }}</h1>
-        {{-- <div class="all-tags _flex">
-            @foreach ($tags as $tag)
-                <a href="{{ route('tag.show', $tag->id) }}" class="tag">
-                    {{ $tag->tag_name }}
-                </a>
-            @endforeach
-        </div> --}}
+        
+        <div class="button-wrap _flex">
+                        <a href="{{ route('tag.edit', $tag->id) }}" class="button change">Изменить тег</a>
+                        
+                        {{-- 
+                        
+                        
+                         
+                        <form action="{{ route('note.destroy', $note->id) }}" method="POST" onsubmit="return confirm('Вы уверены, что хотите удалить эту заметку?');">
+                            @csrf
+                            @method('DELETE')
+                        
+                            <button type="submit" class="button delete">Удалить</button>
+                        </form>--}}
+                    </div>
         <div class="app-wrap _flex">
             <div class="notes ">
 

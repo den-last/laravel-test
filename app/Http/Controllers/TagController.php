@@ -31,4 +31,27 @@ class TagController extends Controller
 
         return view('tag', compact('tag'));
     }
+    public function edit($id)
+    {
+        $tag = Tag::findOrFail($id);
+        // $tags = Tag::all();
+
+        return view('edit-tag', compact('tag'));
+    }
+    public function update(Request $request, $id)
+    {
+        $tag = Tag::findOrFail($id);
+
+        $validated = $request->validate([
+            'tag_name' => 'nullable|string|max:255'
+        ]);
+
+        $tag->update([
+            'tag_name' => $validated['tag_name'],
+        ]);
+
+        $tag->update($validated);
+
+        return redirect()->route('tag.show', $tag->id);
+    }
 }
