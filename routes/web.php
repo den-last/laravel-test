@@ -23,6 +23,8 @@ Route::post('/tag-send', [TagController::class, 'store'])->name('tags.store');
 Route::get('/tag/{id}', [TagController::class, 'show'])->name('tag.show');
 Route::get('/tag/{id}/edit', [TagController::class, 'edit'])->name('tag.edit');
 Route::post('/tag/{id}', [TagController::class, 'update'])->name('tag.update');
+Route::delete('/tag/{id}', [TagController::class, 'destroy'])->name('tag.destroy');
+
 
 
 

@@ -99,6 +99,7 @@ span.title {
 }
 .button-wrap {
     gap: 20px;
+    margin-bottom: 20px;
 }
 /* .tag {
     padding: 5px;

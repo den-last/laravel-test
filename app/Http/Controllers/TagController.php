@@ -50,8 +50,19 @@ class TagController extends Controller
             'tag_name' => $validated['tag_name'],
         ]);
 
-        $tag->update($validated);
+        // $tag->update($validated);
 
         return redirect()->route('tag.show', $tag->id);
+    }
+    public function destroy($id)
+    {
+        $tag = Tag::findOrFail($id);
+
+        // $note->tags()->detach();
+        $tag->notes()->detach();
+
+        $tag->delete();
+
+        return redirect()->route('notes.index');
     }
 }

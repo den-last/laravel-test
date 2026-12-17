@@ -10,16 +10,16 @@
         <div class="button-wrap _flex">
                         <a href="{{ route('tag.edit', $tag->id) }}" class="button change">Изменить тег</a>
                         
-                        {{-- 
+                        
                         
                         
                          
-                        <form action="{{ route('note.destroy', $note->id) }}" method="POST" onsubmit="return confirm('Вы уверены, что хотите удалить эту заметку?');">
+                        <form action="{{ route('tag.destroy', $tag->id) }}" method="POST" onsubmit="return confirm('Вы уверены, что хотите удалить этот тег?');">
                             @csrf
                             @method('DELETE')
                         
-                            <button type="submit" class="button delete">Удалить</button>
-                        </form>--}}
+                            <button type="submit" class="button delete">Удалить тег {{ $tag->tag_name }}</button>
+                        </form>
                     </div>
         <div class="app-wrap _flex">
             <div class="notes ">

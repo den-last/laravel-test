@@ -16,7 +16,7 @@
         <div class="app-wrap _flex">
             <div class="notes ">
 
-                @foreach ($notes as $note)
+                @forelse($notes as $note)
                     <div class="note">
                         <div class="note-txt">{{ $note->content }}</div>
                         <div class="note-tags _flex">
@@ -31,7 +31,11 @@
                         </div>
                         <a href="{{ route('note.show', $note->id) }}" class="button watch">Открыть</a>
                     </div>
-                @endforeach
+                    @empty
+
+                    <p>У вас пока нет записей.</p>
+        
+                @endforelse
 
             </div>
         </div>
